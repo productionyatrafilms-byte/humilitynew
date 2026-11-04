@@ -1,0 +1,525 @@
+:root {
+    --green: #a4bd00;
+    --green-dark: #7a8c00;
+    --bg-top: #cce7a4;
+    --bg-bottom: #ffd87b;
+    --text-dark: #313800;
+    --orange-top: #ffc800;
+    --orange-bottom: #f98500;
+    --lime-top: #cfef00;
+    --lime-bottom: #313800;
+    --label-shadow: #3d1e00;
+    --sky: #a3deff;
+    --peach: #ffe8c2;
+    --cream: #fcf7f4;
+    --white: #ffffff;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@font-face {
+    font-family: "Story Script";
+    src: local("Story Script"), local("StoryScript-Regular"), url("../../fonts/StoryScript-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Rounded Mplus";
+    src: local("Rounded Mplus 1c Bold"), local("RoundedMplus1c-Bold"), url("../../fonts/RoundedMplus1c-Bold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Momo Trust";
+    src: local("Momo Trust Display"), local("MomoTrustDisplay-Regular"), url("../../fonts/MomoTrustDisplay-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Tauri";
+    src: local("Tauri"), local("Tauri-Regular"), url("../../fonts/Tauri-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Boogaloo";
+    src: local("Boogaloo"), local("Boogaloo-Regular"), url("../../fonts/Boogaloo-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Baloo";
+    src: url("../../fonts/Baloo-Regular-400.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Hindi";
+    src: url("../../fonts/ITFDevanagari-Bold-02.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Gujrati";
+    src: url("../../fonts/NotoSansGujarati-Bold.ttf") format("truetype");
+}
+
+.english {
+    font-family: "Baloo", sans-serif;
+}
+
+.hindi {
+    font-family: "Hindi";
+}
+
+.gujrati {
+    font-family: "Gujrati";
+}
+
+.hindi,
+.gujrati {
+    display: none;
+}
+
+body {
+    background-color: var(--white);
+}
+
+.stage-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bg-gradient {
+    background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+}
+
+.bg-art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.grad-green {
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+    background: linear-gradient(to bottom, var(--green) 22.057%, var(--green-dark) 80.757%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2.6042vw);
+    pointer-events: none;
+}
+
+.blob-sky {
+    background: linear-gradient(to right, var(--sky) 19.9%, var(--cream) 119.1%);
+}
+
+.blob-peach {
+    background: linear-gradient(to right, var(--peach) 19.9%, var(--cream) 119.1%);
+}
+
+.back-btn {
+    position: absolute;
+    left: 2.7833%;
+    top: 4.7312%;
+    width: 4.5833vw;
+    height: auto;
+    line-height: 0;
+    z-index: 30;
+}
+
+.back-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- language toggle (Figma Lag component) ---------- */
+
+#langSelect {
+    left: 89.0104vw;
+    right: auto;
+    top: 2.9688vw;
+}
+
+#langSelect #language {
+    padding: 0.2604vw 0.3125vw 0.2604vw 0.3646vw;
+    gap: 0.4688vw;
+    border: 0.1042vw solid var(--green);
+    border-radius: 12.6vw;
+    background-color: var(--white);
+    filter: drop-shadow(0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25));
+}
+
+#langSelect #language label {
+    padding: 0;
+}
+
+#langSelect #language label span {
+    width: 2.0833vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0.1563vw solid var(--green);
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 1.875vw;
+    line-height: 2.0833vw;
+    color: var(--green);
+}
+
+#langSelect #language input:checked + span {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+.title-pill .grad-green {
+    font-style: italic;
+    padding: 0 0.3vw;
+}
+
+/* Hindi and Gujarati glyphs run larger than Baloo, so their titles are set smaller */
+
+.title-pill .hindi,
+.title-pill .gujrati {
+    font-size: 2.7vw;
+}
+
+.title-small .hindi,
+.title-small .gujrati {
+    font-size: 2.2vw;
+}
+
+button {
+    font: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+body {
+    background: url("../images/bginner.png") top / cover no-repeat fixed, linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+}
+
+.bg-gradient {
+    display: none;
+}
+
+/* ---------- blobs (parked 58.8542vw lower than on index) ---------- */
+
+.blob-sky-top {
+    left: -6.7283%;
+    top: 77.4965%;
+    width: 41.1834vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: rotate(60.3deg);
+}
+
+.blob-peach-top {
+    left: 69.417%;
+    top: 86.705%;
+    width: 37.3797vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: rotate(150deg);
+}
+
+/* ---------- title pill ---------- */
+
+.title-pill {
+    position: absolute;
+    left: 50%;
+    top: 2.1237%;
+    min-width: 34.953vw;
+    height: auto;
+    padding: 0 2vw;
+    transform: translateX(-50%);
+    border: 0.2083vw solid var(--green);
+    border-radius: 3.1641vw;
+    background: var(--white);
+    box-shadow: 0 0.2604vw 0.5208vw rgba(0, 0, 0, 0.25);
+    text-align: center;
+    line-height: 0;
+    white-space: nowrap;
+}
+
+.title-small .grad-green {
+    font-size: 2.5vw;
+}
+
+.title-pill .grad-green {
+    font-family: "Story Script", cursive;
+    font-size: 3vw;
+    line-height: 5.9115vw;
+    filter: drop-shadow(0 0.2604vw 0.2604vw rgba(65, 99, 0, 0.3));
+}
+
+/* ---------- picture card ---------- */
+
+.picture-card {
+    position: absolute;
+    left: 6.7708%;
+    top: 27.2581%;
+    width: 44.5312vw;
+    height: auto;
+    line-height: 0;
+    border: 0.3646vw solid var(--green);
+    border-radius: 1.25vw;
+    box-shadow: 0 1.8229vw 2.6042vw rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.photo-spacer {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.picture-swiper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.picture-swiper .swiper-slide {
+    line-height: 0;
+}
+
+.picture-swiper .swiper-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- text card ---------- */
+
+.text-card {
+    position: absolute;
+    left: 54.1667%;
+    top: 25.3763%;
+    width: 32.6042vw;
+    height: auto;
+    line-height: 0;
+    border: 0.1563vw solid var(--green);
+    border-radius: 5.2083vw;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 1.0417vw 1.3021vw rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.text-spacer {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.text-swiper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.text-swiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide-copy {
+    width: 30.4974vw;
+    font-family: "Boogaloo", sans-serif;
+    font-size: 2.5vw;
+    line-height: 3vw;
+    color: var(--text-dark);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+/* ---------- arrow buttons ---------- */
+
+.btn-prev,
+.btn-next {
+    position: absolute;
+    top: 89.7849%;
+    width: 5.0521vw;
+    height: auto;
+    line-height: 0;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn-prev img,
+.btn-next img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.btn-prev {
+    left: 20.4365%;
+}
+
+.btn-next {
+    left: 29.4448%;
+}
+
+.btn-prev:hover,
+.btn-next:hover {
+    transform: scale(1.08);
+}
+
+.btn-prev.swiper-button-disabled,
+.btn-next.swiper-button-disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+}
+
+/* ---------- slide tabs ---------- */
+
+.tab {
+    position: absolute;
+    right: 0;
+    width: auto;
+    height: auto;
+    padding: 0.3063vw 0.9375vw 0.3109vw 0.3125vw;
+    border-radius: 1.9766vw 0 0 1.9766vw;
+    background: var(--white);
+    filter: drop-shadow(0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25));
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    z-index: 5;
+}
+
+.tab-dot {
+    flex: none;
+    width: 3.3409vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 1.6vw;
+    line-height: 1.875vw;
+    color: var(--white);
+}
+
+.tab-label {
+    width: auto;
+    max-width: 0;
+    padding-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 1.2vw;
+    line-height: 1.875vw;
+    font-style: italic;
+    text-align: center;
+    color: var(--green-dark);
+    transition: max-width 0.5s var(--ease), padding 0.5s var(--ease);
+}
+
+.tab:hover .tab-label,
+.tab:focus-visible .tab-label {
+    max-width: 24vw;
+    padding-left: 0.8vw;
+}
+
+.tab.is-active .tab-dot {
+    box-shadow: 0 0 0 0.1042vw var(--white), 0 0 0 0.2604vw var(--green);
+}
+
+.tab:hover {
+    z-index: 6;
+}
+
+/* ---------- pranam arrow (last point, last slide) ---------- */
+
+.pranam-link {
+    position: absolute;
+    left: 88.0208%;
+    top: 86.5591%;
+    width: 10vw;
+    height: auto;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    line-height: 0;
+    animation: pranamPop 1.2s ease-in-out infinite;
+}
+
+.pranam-link.is-visible {
+    display: flex;
+}
+
+.pranam-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pranam-link > span {
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    width: 62%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 1.5vw;
+    line-height: 2vw;
+    color: var(--white);
+}
+
+@keyframes pranamPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tab-1 {
+    top: 34.7269%;
+}
+
+.tab-2 {
+    top: 44.4602%;
+}
+
+.tab-3 {
+    top: 54.1935%;
+}
+
+.tab-4 {
+    top: 63.9269%;
+}
+
+.tab-5 {
+    top: 73.6602%;
+}

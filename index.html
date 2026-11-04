@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humility</title>
+    <link rel="stylesheet" href="./assets/plugins/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
+</head>
+
+<body id="body">
+
+    <div id="langSelect">
+        <div id="language">
+            <label><input type="radio" onclick="val('English')" name="lang" id="en" value="English">
+                <span>E</span>
+            </label>
+            <label><input type="radio" onclick="val('Hindi')" name="lang" id="hi" value="Hindi">
+                <span>H</span>
+            </label>
+            <label><input type="radio" onclick="val('Gujrati')" name="lang" id="gu" value="Gujrati">
+                <span>G</span>
+            </label>
+        </div>
+    </div>
+
+    <img class="page-bg" src="./assets/images/background.png" alt="">
+
+    <div class="main-container">
+        <div class="stage" data-state="intro" data-active="0">
+            <img class="stage-spacer" src="./assets/images/index-spacer.png" alt="">
+
+            <div class="stage-fill bg-gradient"></div>
+            <video class="bg-video" src="./assets/videos/bg.mp4" autoplay muted loop playsinline></video>
+            <img class="bg-art" src="./assets/images/bginner.png" alt="">
+            <video class="bg-tree" src="./assets/videos/tree.mp4" autoplay muted loop playsinline></video>
+
+            <div class="blob blob-sky blob-sky-top"></div>
+            <div class="blob blob-peach blob-peach-top"></div>
+            <div class="blob blob-peach blob-peach-left"></div>
+
+            <div class="leaf leaf-1 leaf-crop-left"><img src="./assets/images/leaf1.png" alt=""></div>
+            <div class="leaf leaf-6 leaf-crop-left"><img src="./assets/images/leaf1.png" alt=""></div>
+            <div class="leaf leaf-5 leaf-crop-right"><img src="./assets/images/leaf1.png" alt=""></div>
+            <div class="leaf leaf-7 leaf-crop-right"><img src="./assets/images/leaf1.png" alt=""></div>
+
+            <h1 class="title-hero"><span class="grad-green"><span class="english">Humility</span><span class="hindi">विनम्रता</span><span class="gujrati">નમ્રતા</span></span></h1>
+            <button class="click-btn" type="button"><span class="english">Click</span><span class="hindi">क्लिक</span><span class="gujrati">ક્લિક</span></button>
+
+            <div class="title-pill"><span class="grad-green"><span class="english">Humility</span><span class="hindi">विनम्रता</span><span class="gujrati">નમ્રતા</span></span></div>
+
+            <a class="num num-1" href="define.html" data-topic="1" data-sound="topic" aria-label="Topic 1">1</a>
+            <a class="num num-2" href="ego.html" data-topic="2" data-sound="topic" aria-label="Topic 2">2</a>
+            <a class="num num-3" href="drawbacks.html" data-topic="3" data-sound="topic" aria-label="Topic 3">3</a>
+            <a class="num num-4" href="benefits.html" data-topic="4" data-sound="topic" aria-label="Topic 4">4</a>
+            <a class="num num-5" href="practice.html" data-topic="5" data-sound="topic" aria-label="Topic 5">5</a>
+
+            <a class="bubble bubble-1 bubble-orange bubble-two-line" href="define.html" data-sound="topic"><img class="bubble-spacer" src="./assets/images/bubble-spacer.png" alt=""><span class="bubble-label"><span class="english">What<br>is Humility?</span><span class="hindi">विनम्रता<br>क्या है?</span><span class="gujrati">નમ્રતા<br>શું છે?</span></span></a>
+            <a class="bubble bubble-2 bubble-lime bubble-two-line" href="ego.html" data-sound="topic"><img class="bubble-spacer" src="./assets/images/bubble-spacer.png" alt=""><span class="bubble-label"><span class="english">When do we<br>display our Ego?</span><span class="hindi">हम अपना<br>अहंकार कब<br>प्रदर्शित करते हैं?</span><span class="gujrati">આપણે આપણો<br>અહંકાર ક્યારે<br>દેખાડીએ (બતાવીએ) છીએ?</span></span></a>
+            <a class="bubble bubble-3 bubble-lime bubble-two-line" href="drawbacks.html" data-sound="topic"><img class="bubble-spacer" src="./assets/images/bubble-spacer.png" alt=""><span class="bubble-label"><span class="english">Drawbacks of not<br>showing humility</span><span class="hindi">विनम्रता न<br>दिखाने के नुकसान</span><span class="gujrati">નમ્રતા ન<br>બતાવવાના ગેરફાયદા</span></span></a>
+            <a class="bubble bubble-4 bubble-orange bubble-two-line" href="benefits.html" data-sound="topic"><img class="bubble-spacer" src="./assets/images/bubble-spacer.png" alt=""><span class="bubble-label"><span class="english">Benefits<br>of Humility</span><span class="hindi">विनम्रता<br>के लाभ</span><span class="gujrati">નમ્રતાના ફાયદા</span></span></a>
+            <a class="bubble bubble-5 bubble-orange bubble-two-line" href="practice.html" data-sound="topic"><img class="bubble-spacer" src="./assets/images/bubble-spacer.png" alt=""><span class="bubble-label"><span class="english">How can we<br>practice Humility?</span><span class="hindi">हम नम्रता का<br>अभ्यास कैसे<br>कर सकते हैं?</span><span class="gujrati">આપણે નમ્રતાનો<br>અભ્યાસ કેવી રીતે<br>કરી શકીએ?</span></span></a>
+
+            <a class="back-btn" href="index.html" data-sound="pop"><img src="./assets/images/home.png" alt="Home"></a>
+        </div>
+    </div>
+
+    <script src="./assets/plugins/swiper/swiper-bundle.min.js"></script>
+    <script src="./assets/js/jquery-3.7.1.js"></script>
+    <script src="./assets/js/custom.js"></script>
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/sound.js"></script>
+    <script src="./assets/js/index.js"></script>
+</body>
+
+</html>

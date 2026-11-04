@@ -1,0 +1,666 @@
+:root {
+    --green: #a4bd00;
+    --green-dark: #7a8c00;
+    --bg-top: #cce7a4;
+    --bg-bottom: #ffd87b;
+    --text-dark: #313800;
+    --orange-top: #ffc800;
+    --orange-bottom: #f98500;
+    --lime-top: #cfef00;
+    --lime-bottom: #313800;
+    --label-shadow: #3d1e00;
+    --sky: #a3deff;
+    --peach: #ffe8c2;
+    --cream: #fcf7f4;
+    --white: #ffffff;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@font-face {
+    font-family: "Story Script";
+    src: local("Story Script"), local("StoryScript-Regular"), url("../../fonts/StoryScript-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Rounded Mplus";
+    src: local("Rounded Mplus 1c Bold"), local("RoundedMplus1c-Bold"), url("../../fonts/RoundedMplus1c-Bold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Momo Trust";
+    src: local("Momo Trust Display"), local("MomoTrustDisplay-Regular"), url("../../fonts/MomoTrustDisplay-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Tauri";
+    src: local("Tauri"), local("Tauri-Regular"), url("../../fonts/Tauri-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Boogaloo";
+    src: local("Boogaloo"), local("Boogaloo-Regular"), url("../../fonts/Boogaloo-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Baloo";
+    src: url("../../fonts/Baloo-Regular-400.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Hindi";
+    src: url("../../fonts/ITFDevanagari-Bold-02.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Gujrati";
+    src: url("../../fonts/NotoSansGujarati-Bold.ttf") format("truetype");
+}
+
+.english {
+    font-family: "Baloo", sans-serif;
+}
+
+.hindi {
+    font-family: "Hindi";
+}
+
+.gujrati {
+    font-family: "Gujrati";
+}
+
+.hindi,
+.gujrati {
+    display: none;
+}
+
+body {
+    background-color: var(--white);
+}
+
+.stage-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bg-gradient {
+    background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+}
+
+.bg-art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.grad-green {
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+    background: linear-gradient(to bottom, var(--green) 22.057%, var(--green-dark) 80.757%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2.6042vw);
+    pointer-events: none;
+}
+
+.blob-sky {
+    background: linear-gradient(to right, var(--sky) 19.9%, var(--cream) 119.1%);
+}
+
+.blob-peach {
+    background: linear-gradient(to right, var(--peach) 19.9%, var(--cream) 119.1%);
+}
+
+.back-btn {
+    position: absolute;
+    left: 2.7833%;
+    top: 4.7312%;
+    width: 4.5833vw;
+    height: auto;
+    line-height: 0;
+    z-index: 30;
+}
+
+.back-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- language toggle (Figma Lag component) ---------- */
+
+#langSelect {
+    left: 89.0104vw;
+    right: auto;
+    top: 2.9688vw;
+}
+
+#langSelect #language {
+    padding: 0.2604vw 0.3125vw 0.2604vw 0.3646vw;
+    gap: 0.4688vw;
+    border: 0.1042vw solid var(--green);
+    border-radius: 12.6vw;
+    background-color: var(--white);
+    filter: drop-shadow(0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25));
+}
+
+#langSelect #language label {
+    padding: 0;
+}
+
+#langSelect #language label span {
+    width: 2.0833vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0.1563vw solid var(--green);
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 1.875vw;
+    line-height: 2.0833vw;
+    color: var(--green);
+}
+
+#langSelect #language input:checked + span {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+.title-pill .grad-green {
+    font-style: italic;
+    padding: 0 0.3vw;
+}
+
+/* Hindi and Gujarati glyphs run larger than Baloo, so their titles are set smaller */
+
+.title-pill .hindi,
+.title-pill .gujrati {
+    font-size: 2.7vw;
+}
+
+.title-small .hindi,
+.title-small .gujrati {
+    font-size: 2.2vw;
+}
+
+button {
+    font: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* ---------- backgrounds ---------- */
+
+.bg-video,
+.bg-tree,
+.bg-art {
+    position: absolute;
+    top: -0.15vw;
+    left: -0.3%;
+    width: 100.6%;
+    height: auto;
+    display: block;
+    transition: opacity 1.6s var(--ease), filter 2.4s var(--ease), transform 2.4s var(--ease);
+}
+
+.bg-tree,
+.bg-art {
+    opacity: 0;
+    filter: blur(2.6042vw);
+    transform: scale(1.1);
+    transform-origin: 50% 0;
+}
+
+.stage[data-state="menu"] .bg-video {
+    opacity: 0;
+    filter: blur(2.6042vw);
+}
+
+.stage[data-state="menu"] .bg-tree,
+.stage[data-state="menu"] .bg-art {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    transition: opacity 1.6s var(--ease) 0.3s, filter 2.4s var(--ease) 0.6s, transform 2.4s var(--ease) 0.6s;
+}
+
+.blob {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease);
+}
+
+.stage[data-state="menu"] .blob {
+    opacity: 1;
+}
+
+body {
+    background: #fae0c3 url("../images/bgblend.png") center bottom / cover no-repeat;
+    transition: background-color 0.3s var(--ease);
+}
+
+body.is-menu {
+    background: #fdf3ea;
+}
+
+.back-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s var(--ease) 0.6s;
+}
+
+.stage[data-state="menu"] .back-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.stage.is-instant,
+.stage.is-instant * {
+    transition: none !important;
+}
+
+/* ---------- blobs ---------- */
+
+.blob-sky-top {
+    left: -6.7283%;
+    top: -37.8966%;
+    width: 41.1834vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: rotate(60.3deg);
+}
+
+.blob-peach-top {
+    left: 69.417%;
+    top: -29.967%;
+    width: 37.3797vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: rotate(150deg);
+}
+
+.blob-peach-left {
+    left: -29.7604%;
+    top: 46.2917%;
+    width: 37.3797vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: rotate(0deg);
+}
+
+/* ---------- leaves ---------- */
+
+.leaf {
+    position: absolute;
+    height: auto;
+    line-height: 0;
+    overflow: hidden;
+    filter: blur(0.5208vw);
+    pointer-events: none;
+    transition: left 1.4s var(--ease), top 1.4s var(--ease), width 1.4s var(--ease);
+}
+
+.leaf img {
+    height: auto;
+    display: block;
+}
+
+.leaf-crop-left img {
+    width: 212.79%;
+}
+
+.leaf-crop-right img {
+    width: 230.49%;
+    margin-left: -130.49%;
+}
+
+.leaf-1 {
+    left: 99.0091%;
+    top: 78.7427%;
+    width: 4.9517vw;
+    transform: rotate(-8.61deg);
+}
+
+.stage[data-state="menu"] .leaf-1 {
+    left: 77.9897%;
+    top: 70.061%;
+    width: 25.9993vw;
+}
+
+.leaf-6 {
+    left: -1.7334%;
+    top: 51.3858%;
+    width: 2.6427vw;
+    transform: rotate(136.95deg) scaleY(-1);
+}
+
+.stage[data-state="menu"] .leaf-6 {
+    left: -2.927%;
+    top: 37.7165%;
+    width: 14.5037vw;
+}
+
+.leaf-5 {
+    left: -5.1281%;
+    top: 81.9315%;
+    width: 5.6216vw;
+    transform: rotate(0deg);
+}
+
+.stage[data-state="menu"] .leaf-5 {
+    left: -5.2182%;
+    top: 73.9731%;
+    width: 19.0866vw;
+}
+
+.leaf-7 {
+    left: 98.2951%;
+    top: 42.6221%;
+    width: 2.9733vw;
+    transform: rotate(-169.09deg) scaleY(-1);
+}
+
+.stage[data-state="menu"] .leaf-7 {
+    left: 87.7894%;
+    top: 34.6425%;
+    width: 13.4836vw;
+}
+
+/* ---------- hero title + click ---------- */
+
+.title-hero {
+    position: absolute;
+    left: 3.2281%;
+    top: 30.3963%;
+    width: 41.5625vw;
+    text-align: center;
+    font-family: "Story Script", cursive;
+    font-size: 10.6771vw;
+    line-height: 13.3333vw;
+    filter: drop-shadow(0 0.7813vw 0.7813vw rgba(65, 99, 0, 0.3));
+    opacity: 0;
+    transform: translateY(2.5vw);
+    transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+    pointer-events: none;
+}
+
+.click-btn {
+    position: absolute;
+    left: 18.9573%;
+    top: 58.4306%;
+    width: 9.375vw;
+    height: auto;
+    border-radius: 1.9531vw;
+    background: var(--white);
+    box-shadow: 0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25);
+    font-family: "Rounded Mplus", sans-serif;
+    font-size: 2vw;
+    line-height: 3.9062vw;
+    color: var(--green);
+    opacity: 0;
+    transform: translateY(2.5vw);
+    transition: opacity 1s var(--ease) 0.4s, transform 1.2s var(--ease) 0.4s, color 0.45s var(--ease);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.click-btn::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 135%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--green);
+    transform: translate(-50%, 50%) scale(0);
+    transition: transform 0.55s var(--ease);
+    z-index: -1;
+}
+
+.stage[data-state="intro"] .click-btn:hover {
+    color: var(--white);
+}
+
+.stage[data-state="intro"] .click-btn:hover::before {
+    transform: translate(-50%, 50%) scale(1);
+}
+
+.stage.is-ready[data-state="intro"] .title-hero,
+.stage.is-ready[data-state="intro"] .click-btn {
+    opacity: 1;
+    transform: none;
+}
+
+.stage[data-state="menu"] .title-hero,
+.stage[data-state="menu"] .click-btn {
+    opacity: 0;
+    transform: translateY(-4vw);
+    transition: opacity 0.8s var(--ease), transform 1s var(--ease);
+    pointer-events: none;
+}
+
+/* ---------- title pill ---------- */
+
+.title-pill {
+    position: absolute;
+    left: 40.4953%;
+    top: -16%;
+    width: 18.9058vw;
+    height: auto;
+    border: 0.2083vw solid var(--green);
+    border-radius: 3.1641vw;
+    background: var(--white);
+    box-shadow: 0 0.2604vw 0.5208vw rgba(0, 0, 0, 0.25);
+    text-align: center;
+    line-height: 0;
+    transition: top 1.2s var(--ease);
+}
+
+.title-pill .grad-green {
+    font-family: "Story Script", cursive;
+    font-size: 3vw;
+    line-height: 5.9115vw;
+    filter: drop-shadow(0 0.2604vw 0.2604vw rgba(65, 99, 0, 0.3));
+}
+
+.stage[data-state="menu"] .title-pill {
+    top: 1.8287%;
+}
+
+.title-pill .hindi,
+.title-pill .gujrati {
+    font-size: 2.8vw;
+}
+
+/* ---------- number dots ---------- */
+
+.num {
+    position: absolute;
+    width: 4.0373vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 0.1563vw solid var(--green);
+    background: var(--white);
+    box-shadow: 0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 2.6vw;
+    line-height: 4.1667vw;
+    text-decoration: none;
+    color: var(--green);
+    opacity: 0;
+    filter: blur(0.7813vw);
+    pointer-events: none;
+}
+
+.stage[data-state="menu"] .num {
+    opacity: 1;
+    filter: blur(0);
+    transition: opacity 1.6s var(--ease) 0.3s, filter 2.4s var(--ease) 0.6s, background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.stage.is-clear .num {
+    pointer-events: auto;
+}
+
+.num.is-active {
+    background: var(--green);
+    border-color: var(--white);
+    color: var(--white);
+}
+
+.num-1 {
+    left: 27.4667%;
+    top: 55.7852%;
+}
+
+.num-2 {
+    left: 42.0104%;
+    top: 28.9296%;
+}
+
+.num-3 {
+    left: 53.0729%;
+    top: 32.263%;
+}
+
+.num-4 {
+    left: 61.1219%;
+    top: 65.9287%;
+}
+
+.num-5 {
+    left: 71.7708%;
+    top: 73.7065%;
+}
+
+/* ---------- bubbles ---------- */
+
+.bubble {
+    position: absolute;
+    width: 21.9313vw;
+    height: auto;
+    padding: 0;
+    line-height: 0;
+    border: 0.1563vw solid var(--green);
+    border-radius: 4.0104vw;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0.8333vw 1.3854vw rgba(0, 0, 0, 0.25);
+    text-align: center;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease), left 0.9s var(--ease), top 0.9s var(--ease);
+}
+
+.bubble-spacer {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.bubble-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: block;
+    white-space: nowrap;
+    font-family: "Baloo", sans-serif;
+    font-size: 2vw;
+    line-height: 3.2292vw;
+    background: linear-gradient(to bottom, var(--orange-top), var(--orange-bottom));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0.1563vw 0 var(--label-shadow)) drop-shadow(0 -0.0521vw 0 var(--white));
+}
+
+.bubble-lime .bubble-label {
+    background-image: linear-gradient(to bottom, var(--lime-top), var(--lime-bottom));
+}
+
+.bubble-1 {
+    left: 10.6729%;
+    top: 53.1481%;
+}
+
+.stage[data-state="menu"][data-active="1"] .bubble-1 {
+    left: 5.8854%;
+    top: 59.3741%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bubble-2 {
+    left: 25.3646%;
+    top: 25.8796%;
+}
+
+.stage[data-state="menu"][data-active="2"] .bubble-2 {
+    left: 19.2229%;
+    top: 31.1444%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bubble-3 {
+    left: 51.9146%;
+    top: 29.4778%;
+}
+
+.stage[data-state="menu"][data-active="3"] .bubble-3 {
+    left: 57.2104%;
+    top: 35.8231%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bubble-4 {
+    left: 44.126%;
+    top: 63.3472%;
+}
+
+.stage[data-state="menu"][data-active="4"] .bubble-4 {
+    left: 38.562%;
+    top: 68.213%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bubble-5 {
+    left: 70.5167%;
+    top: 58.0556%;
+}
+
+.stage[data-state="menu"][data-active="5"] .bubble-5 {
+    left: 75.8083%;
+    top: 51.9528%;
+    opacity: 1;
+    pointer-events: auto;
+}

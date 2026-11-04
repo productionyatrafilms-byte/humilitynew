@@ -1,0 +1,352 @@
+:root {
+    --green: #a4bd00;
+    --green-dark: #7a8c00;
+    --bg-top: #cce7a4;
+    --bg-bottom: #ffd87b;
+    --text-dark: #313800;
+    --orange-top: #ffc800;
+    --orange-bottom: #f98500;
+    --lime-top: #cfef00;
+    --lime-bottom: #313800;
+    --label-shadow: #3d1e00;
+    --sky: #a3deff;
+    --peach: #ffe8c2;
+    --cream: #fcf7f4;
+    --white: #ffffff;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@font-face {
+    font-family: "Story Script";
+    src: local("Story Script"), local("StoryScript-Regular"), url("../../fonts/StoryScript-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Rounded Mplus";
+    src: local("Rounded Mplus 1c Bold"), local("RoundedMplus1c-Bold"), url("../../fonts/RoundedMplus1c-Bold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Momo Trust";
+    src: local("Momo Trust Display"), local("MomoTrustDisplay-Regular"), url("../../fonts/MomoTrustDisplay-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Tauri";
+    src: local("Tauri"), local("Tauri-Regular"), url("../../fonts/Tauri-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Boogaloo";
+    src: local("Boogaloo"), local("Boogaloo-Regular"), url("../../fonts/Boogaloo-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Baloo";
+    src: url("../../fonts/Baloo-Regular-400.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Hindi";
+    src: url("../../fonts/ITFDevanagari-Bold-02.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Gujrati";
+    src: url("../../fonts/NotoSansGujarati-Bold.ttf") format("truetype");
+}
+
+.english {
+    font-family: "Baloo", sans-serif;
+}
+
+.hindi {
+    font-family: "Hindi";
+}
+
+.gujrati {
+    font-family: "Gujrati";
+}
+
+.hindi,
+.gujrati {
+    display: none;
+}
+
+body {
+    background-color: var(--white);
+}
+
+.stage-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bg-gradient {
+    background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+}
+
+.bg-art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.grad-green {
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+    background: linear-gradient(to bottom, var(--green) 22.057%, var(--green-dark) 80.757%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2.6042vw);
+    pointer-events: none;
+}
+
+.blob-sky {
+    background: linear-gradient(to right, var(--sky) 19.9%, var(--cream) 119.1%);
+}
+
+.blob-peach {
+    background: linear-gradient(to right, var(--peach) 19.9%, var(--cream) 119.1%);
+}
+
+.back-btn {
+    position: absolute;
+    left: 2.7833%;
+    top: 4.7312%;
+    width: 4.5833vw;
+    height: auto;
+    line-height: 0;
+    z-index: 30;
+}
+
+.back-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- language toggle (Figma Lag component) ---------- */
+
+#langSelect {
+    left: 89.0104vw;
+    right: auto;
+    top: 2.9688vw;
+}
+
+#langSelect #language {
+    padding: 0.2604vw 0.3125vw 0.2604vw 0.3646vw;
+    gap: 0.4688vw;
+    border: 0.1042vw solid var(--green);
+    border-radius: 12.6vw;
+    background-color: var(--white);
+    filter: drop-shadow(0 0.2083vw 0.1042vw rgba(0, 0, 0, 0.25));
+}
+
+#langSelect #language label {
+    padding: 0;
+}
+
+#langSelect #language label span {
+    width: 2.0833vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0.1563vw solid var(--green);
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Baloo", sans-serif;
+    font-size: 1.875vw;
+    line-height: 2.0833vw;
+    color: var(--green);
+}
+
+#langSelect #language input:checked + span {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+.title-pill .grad-green {
+    font-style: italic;
+    padding: 0 0.3vw;
+}
+
+/* Hindi and Gujarati glyphs run larger than Baloo, so their titles are set smaller */
+
+.title-pill .hindi,
+.title-pill .gujrati {
+    font-size: 2.7vw;
+}
+
+.title-small .hindi,
+.title-small .gujrati {
+    font-size: 2.2vw;
+}
+
+button {
+    font: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+body {
+    background: url("../images/bginner.png") top / cover no-repeat fixed, linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+}
+
+.bg-gradient {
+    display: none;
+}
+
+/* ---------- card ---------- */
+
+.pranam-card {
+    position: absolute;
+    left: 30%;
+    top: 12.3871%;
+    width: 40%;
+    height: auto;
+    line-height: 0;
+    opacity: 0;
+    transform: scale(0.85);
+    animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pranam-frame {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pranam-text {
+    position: absolute;
+    left: 50%;
+    top: 6%;
+    transform: translate(-50%, -50%);
+    font-family: "Baloo", sans-serif;
+    font-size: 3vw;
+    line-height: 3.6vw;
+    color: var(--white);
+    white-space: nowrap;
+    z-index: 3;
+}
+
+/* ---------- video circle ---------- */
+
+.pranam-video {
+    position: absolute;
+    left: 50%;
+    top: 48.4%;
+    width: 70%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #f6f6f6 url("../images/pranam-bg-1.png") center / cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-right: 6.25%;
+}
+
+.pranam-video video {
+    width: 90%;
+    height: auto;
+    aspect-ratio: 90 / 83;
+    object-fit: cover;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%),
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%),
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* ---------- home button, back button ---------- */
+
+.pranam-home {
+    position: absolute;
+    left: 50%;
+    top: 95%;
+    width: 40%;
+    height: auto;
+    line-height: 0;
+    text-decoration: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pranam-home img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pranam-home span {
+    position: absolute;
+    left: 38%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "Baloo", sans-serif;
+    font-size: 2vw;
+    line-height: 2.4vw;
+    color: var(--white);
+}
+
+.pranam-home:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.pranam-back {
+    position: absolute;
+    left: 2.7833%;
+    top: 5.8065%;
+    width: 3.125vw;
+    height: auto;
+    line-height: 0;
+    z-index: 30;
+    transition: transform 0.3s ease;
+}
+
+.pranam-back img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pranam-back:hover {
+    transform: scale(1.15);
+}
