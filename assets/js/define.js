@@ -17,6 +17,24 @@ $(function () {
         $next.css("visibility", swiper.isEnd ? "hidden" : "visible");
     }
 
+    // only the video on screen plays: the active one preloads (auto), the others stay paused (none)
+    var videos = document.querySelectorAll(".picture-swiper video");
+
+    function playActiveVideo(index) {
+        videos.forEach(function (video, n) {
+            if (n === index) {
+                video.preload = "auto";
+                var playing = video.play();
+                if (playing && playing.catch) {
+                    playing.catch(function () {});
+                }
+            } else {
+                video.pause();
+                video.preload = "none";
+            }
+        });
+    }
+
     var pictureSwiper = new Swiper(".picture-swiper", {
         direction: "horizontal",
         slidesPerView: 1,
@@ -37,9 +55,11 @@ $(function () {
                 textSwiper.slideTo(swiper.activeIndex);
                 window.HumilitySound.play("swipe");
                 updatePranam(swiper);
+                playActiveVideo(swiper.activeIndex);
             },
         },
     });
 
     updatePranam(pictureSwiper);
+    playActiveVideo(0);
 });

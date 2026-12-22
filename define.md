@@ -24,7 +24,7 @@ shows which picture is visible: 42:1382 is slide 1 … 42:1747 is slide 5.
 | 42:1674 | 4 | -787.96 | "Humility is treating everyone with politeness" |
 | 42:1747 | 5 | -7 | "Humility is like a mango tree…" |
 
-`assets/images/1/1.png … 5.png` = slides 1-5 (checked: 1 = elder + bowing boy, 5 = mango tree).
+`assets/videos/1/1.mp4 … 5.mp4` = slides 1-5 (checked: 1 = elder + bowing boy, 5 = mango tree).
 Slider = Swiper.js. Picture swiper is the master; text swiper (vertical) and the
 five right-edge tabs follow it.
 

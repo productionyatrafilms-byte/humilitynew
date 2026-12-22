@@ -299,10 +299,16 @@ body {
     line-height: 0;
 }
 
-.picture-swiper .swiper-slide img {
+.picture-swiper .swiper-slide {
+    height: 100%;
+}
+
+/* the video fills the whole frame, cropped to fit */
+.picture-swiper .swiper-slide video {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
+    object-fit: cover;
 }
 
 /* ---------- text card ---------- */
