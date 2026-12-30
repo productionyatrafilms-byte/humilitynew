@@ -1,12 +1,13 @@
 /* Humility - content for every page.
    en / hi / gu for each title, box label and slide text.
-   "<br>" marks a line break. i18n.js fills every [data-i18n="path"] element from this object. */
+   "<br>" marks a line break. The code at the bottom of this file fills every [data-text="path"] element from this object. */
 window.HUMILITY_DATA = {
   ui: {
     humility: { en: "Humility", hi: "विनम्रता", gu: "નમ્રતા" },
     click: { en: "Click", hi: "क्लिक", gu: "ક્લિક" },
     pranam: { en: "Pranam", hi: "प्रणाम", gu: "પ્રણામ" },
     home: { en: "Home", hi: "होम", gu: "હોમ" },
+    watchVideo: { en: "Watch Video", hi: "वीडियो देखें", gu: "વીડિયો જુઓ" },
   },
 
   topics: {
@@ -269,3 +270,29 @@ window.HUMILITY_DATA = {
     },
   },
 };
+
+/* Puts the text above into the page: each [data-text] element's .english / .hindi / .gujrati spans take en / hi / gu. */
+(function () {
+    var spans = { english: "en", hindi: "hi", gujrati: "gu" };
+
+    document.querySelectorAll("[data-text]").forEach(function (element) {
+        var texts = element.getAttribute("data-text").split(".").reduce(function (node, key) {
+            return node && node[key];
+        }, window.HUMILITY_DATA);
+        if (!texts) {
+            return;
+        }
+        Object.keys(spans).forEach(function (name) {
+            var span = element.querySelector("." + name);
+            var text = texts[spans[name]];
+            if (!span || !text) {
+                return;
+            }
+            // slide text: keep the last two words together so one word is never left alone on a line
+            if (element.classList.contains("slide-copy")) {
+                text = text.trim().replace(/ (?=[^ >]+$)/, "\u00a0");
+            }
+            span.innerHTML = text;
+        });
+    });
+})();
