@@ -62,4 +62,9 @@ $(function () {
 
     updatePranam(pictureSwiper);
     playActiveVideo(0);
+
+    // only pages that load watch.js have the button
+    if (window.bindWatchVideo) {
+        bindWatchVideo(pictureSwiper);
+    }
 });
